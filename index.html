@@ -85,10 +85,10 @@
                 <div class="w-12 sm:w-16 flex-shrink-0"></div>
             </div>
 
-            <div class="flex flex-wrap justify-center items-center gap-6 pt-4 border-t border-slate-100">
+            <div class="flex flex-wrap justify-center items-center gap-4 pt-4 border-t border-slate-100">
                 <div class="flex flex-col items-start gap-1">
                     <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">TAHUN LAPORAN</label>
-                    <input type="number" id="inputTahun" value="2026" onchange="kirimKeFirebase(true)" class="w-24 p-2 text-center font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                    <input type="number" id="inputTahun" value="2026" onchange="gantiTahunLaporan()" class="w-24 p-2 text-center font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
                 </div>
                 <div class="flex flex-col items-start gap-1">
                     <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">SALDO AWAL TAHUN (RP)</label>
@@ -96,11 +96,25 @@
                 </div>
                 <div class="flex flex-col items-start gap-1">
                     <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">NAMA KETUA RT</label>
-                    <input type="text" id="inputKetuaRT" value="AGUS SUNARYO" oninput="kirimKeFirebase(false)" class="w-48 p-2 font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                    <input type="text" id="inputKetuaRT" value="AGUS SUNARYO" oninput="kirimKeFirebase(false)" class="w-44 p-2 font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
                 </div>
                 <div class="flex flex-col items-start gap-1">
                     <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">NAMA BENDAHARA</label>
-                    <input type="text" id="inputBendahara" value="BENDAHARA RT" oninput="kirimKeFirebase(false)" class="w-48 p-2 font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                    <input type="text" id="inputBendahara" value="BENDAHARA RT" oninput="kirimKeFirebase(false)" class="w-44 p-2 font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                </div>
+                <div class="flex flex-col items-start gap-1">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">GAMBAR TTD KETUA RT</label>
+                    <label class="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">
+                        📎 PILIH TTD RT
+                        <input type="file" accept="image/*" onchange="unggahGambarTTD('rt', this)" class="hidden">
+                    </label>
+                </div>
+                <div class="flex flex-col items-start gap-1">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">GAMBAR TTD BENDAHARA</label>
+                    <label class="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">
+                        📎 PILIH TTD BENDAHARA
+                        <input type="file" accept="image/*" onchange="unggahGambarTTD('bendahara', this)" class="hidden">
+                    </label>
                 </div>
                 <div class="flex flex-col justify-end pb-0.5">
                     <button onclick="buatWebWarga()" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm shadow-md transition flex items-center gap-2 cursor-pointer">
@@ -194,17 +208,31 @@
 
                 <!-- TANDA TANGAN -->
                 <div class="pt-3 grid grid-cols-2 gap-4 text-center text-xs">
-                    <div class="space-y-10">
+                    <div class="flex flex-col items-center justify-between">
                         <p class="font-semibold text-slate-800">MENGETAHUI,<br>KETUA RT 002 / RW 012</p>
+                        <div class="h-24 w-44 flex items-center justify-center my-1 relative bg-white">
+                            <img id="imgTtdKetuaRT" src="" alt="TTD KETUA RT" class="max-h-24 w-auto object-contain hidden">
+                            <label id="placeholderTtdRT" class="no-print cursor-pointer border border-dashed border-slate-300 rounded-lg px-3 py-2 text-[10px] text-slate-400 hover:border-blue-400 hover:text-blue-600">
+                                + KLIK PASANG TTD & STEMPEL RT
+                                <input type="file" accept="image/*" onchange="unggahGambarTTD('rt', this)" class="hidden">
+                            </label>
+                        </div>
                         <p id="ttdKetuaRT" class="font-bold underline text-slate-900 uppercase tracking-wide"></p>
                     </div>
-                    <div class="space-y-10">
+                    <div class="flex flex-col items-center justify-between">
                         <p class="font-semibold text-slate-800">
                             JATIREJA, 
                             <input type="text" id="inputTanggalCetak" value="" oninput="kirimKeFirebase(false)" class="border-b border-dashed border-slate-400 w-36 text-center bg-transparent outline-none font-semibold text-slate-800 no-print">
                             <span id="labelTanggalCetak" class="hidden font-semibold"></span>
                             <br>BENDAHARA RT 002
                         </p>
+                        <div class="h-24 w-44 flex items-center justify-center my-1 relative bg-white">
+                            <img id="imgTtdBendahara" src="" alt="TTD BENDAHARA" class="max-h-24 w-auto object-contain hidden">
+                            <label id="placeholderTtdBendahara" class="no-print cursor-pointer border border-dashed border-slate-300 rounded-lg px-3 py-2 text-[10px] text-slate-400 hover:border-blue-400 hover:text-blue-600">
+                                + KLIK PASANG TTD BENDAHARA
+                                <input type="file" accept="image/*" onchange="unggahGambarTTD('bendahara', this)" class="hidden">
+                            </label>
+                        </div>
                         <p id="ttdBendahara" class="font-bold underline text-slate-900 uppercase tracking-wide"></p>
                     </div>
                 </div>
@@ -257,38 +285,44 @@
 
         <!-- TAB 3: INPUT PENGELUARAN -->
         <div id="tab-pengeluaran" class="tab-content bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print">
-            <div class="p-5 flex justify-between items-center border-b bg-slate-50">
+            <div class="p-5 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 border-b bg-slate-50">
                 <div>
-                    <h3 class="font-extrabold text-slate-800 text-lg">INPUT PENGELUARAN KAS RT</h3>
-                    <p class="text-xs text-slate-500">MASUKKAN DATA PENGELUARAN OPERASIONAL / SOSIAL PER BULAN.</p>
+                    <h3 class="font-extrabold text-slate-800 text-lg">INPUT PENGELUARAN KAS RT PER BULAN</h3>
+                    <p class="text-xs text-slate-500">PENGELUARAN TERPISAH TIAP BULAN. TUTUP BULAN INI AGAR TIDAK BERTUMPUK & LANJUT BULAN BERIKUTNYA.</p>
                 </div>
-                <button onclick="tambahBarisData('pengeluaran')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow transition cursor-pointer">
-                    + TAMBAH PENGELUARAN
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-300">
+                        <label class="text-xs font-bold text-slate-600">BULAN:</label>
+                        <select id="pilihBulanPengeluaran" onchange="renderTabelPengeluaranBulanan()" class="text-xs font-bold text-blue-800 bg-transparent outline-none cursor-pointer"></select>
+                    </div>
+                    <span id="badgeStatusBulanPengeluaran" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800">🟢 BULAN AKTIF</span>
+                    <button onclick="tambahBarisPengeluaranBulan()" id="btnTambahPengeluaran" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow transition cursor-pointer">
+                        + TAMBAH PENGELUARAN
+                    </button>
+                    <button onclick="toggleTutupBulanPengeluaran()" id="btnTutupBulanPengeluaran" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold shadow transition cursor-pointer">
+                        🔒 TUTUP BULAN INI & BUKA BULAN BERIKUTNYA
+                    </button>
+                </div>
             </div>
-            <div class="overflow-x-auto p-2">
-                <table class="w-full text-left text-xs border-collapse">
+            <div class="overflow-x-auto p-3">
+                <table class="w-full text-left text-xs border-collapse border border-slate-300">
                     <thead>
-                        <tr class="bg-slate-100 border-y border-slate-300 text-slate-700">
-                            <th class="p-2 border-r border-slate-300">KATEGORI</th>
-                            <th class="p-2 border-r border-slate-300">DETAIL KETERANGAN</th>
-                            <th class="p-2 text-center border-r border-slate-300">JAN</th>
-                            <th class="p-2 text-center border-r border-slate-300">FEB</th>
-                            <th class="p-2 text-center border-r border-slate-300">MAR</th>
-                            <th class="p-2 text-center border-r border-slate-300">APR</th>
-                            <th class="p-2 text-center border-r border-slate-300">MEI</th>
-                            <th class="p-2 text-center border-r border-slate-300">JUN</th>
-                            <th class="p-2 text-center border-r border-slate-300">JUL</th>
-                            <th class="p-2 text-center border-r border-slate-300">AGU</th>
-                            <th class="p-2 text-center border-r border-slate-300">SEP</th>
-                            <th class="p-2 text-center border-r border-slate-300">OKT</th>
-                            <th class="p-2 text-center border-r border-slate-300">NOV</th>
-                            <th class="p-2 text-center border-r border-slate-300">DES</th>
-                            <th class="p-2 text-right font-bold border-r border-slate-300 bg-rose-50">TOTAL (RP)</th>
-                            <th class="p-2 text-center">HAPUS</th>
+                        <tr class="bg-slate-100 border-b border-slate-300 text-slate-700">
+                            <th class="p-2.5 border-r border-slate-300 text-center w-12">NO</th>
+                            <th class="p-2.5 border-r border-slate-300">KATEGORI / URAIAN PENGELUARAN</th>
+                            <th class="p-2.5 border-r border-slate-300">DETAIL KETERANGAN</th>
+                            <th class="p-2.5 border-r border-slate-300 text-right w-44 bg-rose-50">NOMINAL (RP)</th>
+                            <th class="p-2.5 text-center w-24">HAPUS</th>
                         </tr>
                     </thead>
                     <tbody id="isiTabelPengeluaran" class="divide-y divide-slate-200"></tbody>
+                    <tfoot>
+                        <tr class="bg-rose-50 font-extrabold text-slate-800 border-t-2 border-slate-300">
+                            <td colspan="3" class="p-2.5 text-right border-r border-slate-300">TOTAL PENGELUARAN BULAN INI :</td>
+                            <td id="totalPengeluaranBulanIni" class="p-2.5 text-right text-rose-700 border-r border-slate-300">RP 0</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
         </div>
@@ -330,7 +364,7 @@
             'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'
         ];
 
-        let dataHumas = [
+        const defaultHumasTemplate = [
             { nama: 'HUMAS PAK APRIYADI', ket: 'GANG KRISTAL / M1-M2', bulan: new Array(12).fill(0) },
             { nama: 'HUMAS PAK AZI', ket: 'GANG KRISTAL / M3', bulan: new Array(12).fill(0) },
             { nama: 'HUMAS PAK BIRIN', ket: 'GANG KRISTAL / M4', bulan: new Array(12).fill(0) },
@@ -340,15 +374,14 @@
             { nama: 'HUMAS PAK RUDI', ket: 'GANG RUBY / R1', bulan: new Array(12).fill(0) }
         ];
 
-        let dataPengeluaran = [
-            { nama: 'PENGELOLAAN SAMPAH', ket: 'KEBERSIHAN LINGKUNGAN', bulan: new Array(12).fill(0) },
-            { nama: 'JASA KEAMANAN MALAM', ket: 'KEAMANAN', bulan: new Array(12).fill(0) },
-            { nama: 'POSYANDU', ket: 'KEGIATAN WARGA', bulan: new Array(12).fill(0) },
-            { nama: 'SANTUNAN / SOSIAL', ket: 'WARGA SAKIT / DUKA', bulan: new Array(12).fill(0) },
-            { nama: 'PENGELUARAN TAMBAHAN', ket: 'LAIN-LAIN / TAK TERDUGA', bulan: new Array(12).fill(0) }
-        ];
+        let dataHumas = JSON.parse(JSON.stringify(defaultHumasTemplate));
+        let dataPengeluaranPerBulan = Array.from({ length: 12 }, () => []);
+        let statusTutupBulan = new Array(12).fill(false);
+        let ttdKetuaRTBase64 = "";
+        let ttdBendaharaBase64 = "";
 
         let dbRef = null;
+        let tahunAktif = new Date().getFullYear();
         let sedangMenulis = false;
         let timerTulis = null;
 
@@ -360,7 +393,97 @@
             return `${hari} ${bulan} ${tahun}`;
         }
 
-        function normalisasiBaris(list) {
+        function terapkanGambarTTDKeDOM() {
+            const imgRT = document.getElementById('imgTtdKetuaRT');
+            const phRT = document.getElementById('placeholderTtdRT');
+            if (ttdKetuaRTBase64) {
+                imgRT.src = ttdKetuaRTBase64;
+                imgRT.classList.remove('hidden');
+                if (phRT) phRT.classList.add('hidden');
+            } else {
+                imgRT.classList.add('hidden');
+                if (phRT) phRT.classList.remove('hidden');
+            }
+
+            const imgBend = document.getElementById('imgTtdBendahara');
+            const phBend = document.getElementById('placeholderTtdBendahara');
+            if (ttdBendaharaBase64) {
+                imgBend.src = ttdBendaharaBase64;
+                imgBend.classList.remove('hidden');
+                if (phBend) phBend.classList.add('hidden');
+            } else {
+                imgBend.classList.add('hidden');
+                if (phBend) phBend.classList.remove('hidden');
+            }
+        }
+
+        function unggahGambarTTD(peran, input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 380;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imgData.data;
+
+                    let sumBg = 0, countBg = 0;
+                    const sampleCoords = [
+                        [2, 2], [canvas.width - 3, 2], [2, canvas.height - 3], [canvas.width - 3, canvas.height - 3]
+                    ];
+                    sampleCoords.forEach(([sx, sy]) => {
+                        if (sx >= 0 && sy >= 0) {
+                            const idx = (sy * canvas.width + sx) * 4;
+                            sumBg += (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+                            countBg++;
+                        }
+                    });
+                    const avgBg = countBg > 0 ? sumBg / countBg : 210;
+                    const thresholdPutih = Math.max(155, avgBg - 22);
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        const brightness = (r + g + b) / 3;
+                        const maxDiff = Math.max(Math.abs(r - g), Math.abs(g - b), Math.abs(r - b));
+
+                        if (brightness > thresholdPutih && maxDiff < 28) {
+                            data[i] = 255;
+                            data[i + 1] = 255;
+                            data[i + 2] = 255;
+                            data[i + 3] = 255;
+                        } else {
+                            data[i] = Math.max(0, Math.round(r * 0.85));
+                            data[i + 1] = Math.max(0, Math.round(g * 0.85));
+                            data[i + 2] = Math.max(0, Math.round(b * 0.85));
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                    const dataUrl = canvas.toDataURL('image/png');
+                    if (peran === 'rt') {
+                        ttdKetuaRTBase64 = dataUrl;
+                    } else {
+                        ttdBendaharaBase64 = dataUrl;
+                    }
+                    terapkanGambarTTDKeDOM();
+                    kirimKeFirebase(false);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function normalisasiBarisHumas(list) {
             if (!Array.isArray(list)) return [];
             return list.map(item => ({
                 nama: String(item.nama || '').toUpperCase(),
@@ -369,32 +492,93 @@
             }));
         }
 
+        function normalisasiPengeluaranPerBulan(parsed) {
+            let hasil = Array.from({ length: 12 }, () => []);
+            let adaDataBaru = false;
+
+            if (Array.isArray(parsed.pengeluaranPerBulan)) {
+                for (let b = 0; b < 12; b++) {
+                    const daftar = parsed.pengeluaranPerBulan[b];
+                    if (Array.isArray(daftar) && daftar.length > 0) {
+                        adaDataBaru = true;
+                        hasil[b] = daftar.map(item => ({
+                            nama: String(item.nama || '').toUpperCase(),
+                            ket: String(item.ket || '').toUpperCase(),
+                            nominal: Number(item.nominal) || 0
+                        }));
+                    }
+                }
+            }
+
+            if (!adaDataBaru && Array.isArray(parsed.pengeluaran)) {
+                for (let b = 0; b < 12; b++) {
+                    parsed.pengeluaran.forEach(item => {
+                        const nom = Number((item.bulan && item.bulan[b]) || 0);
+                        if (nom > 0) {
+                            hasil[b].push({
+                                nama: String(item.nama || '').toUpperCase(),
+                                ket: String(item.ket || '').toUpperCase(),
+                                nominal: nom
+                            });
+                        }
+                    });
+                }
+            }
+            return hasil;
+        }
+
+        function normalisasiStatusTutup(arr) {
+            return Array.from({ length: 12 }, (_, i) => Boolean(Array.isArray(arr) && arr[i]));
+        }
+
+        function konversiKeFormatLama12Bulan(perBulan) {
+            let mapKategori = new Map();
+            for (let b = 0; b < 12; b++) {
+                (perBulan[b] || []).forEach(item => {
+                    const key = `${item.nama}|||${item.ket}`;
+                    if (!mapKategori.has(key)) {
+                        mapKategori.set(key, {
+                            nama: item.nama,
+                            ket: item.ket,
+                            bulan: new Array(12).fill(0)
+                        });
+                    }
+                    mapKategori.get(key).bulan[b] += Number(item.nominal) || 0;
+                });
+            }
+            return Array.from(mapKategori.values());
+        }
+
         function ambilStateSaatIni() {
+            const tahun = Number(document.getElementById('inputTahun').value) || new Date().getFullYear();
             return {
-                tahun: Number(document.getElementById('inputTahun').value) || 2026,
+                tahun: tahun,
                 saldoAwal: Number(document.getElementById('inputSaldoAwal').value) || 0,
                 ketuaRT: document.getElementById('inputKetuaRT').value.toUpperCase(),
                 bendahara: document.getElementById('inputBendahara').value.toUpperCase(),
                 tanggalCetak: document.getElementById('inputTanggalCetak').value.toUpperCase(),
-                humas: normalisasiBaris(dataHumas),
-                pengeluaran: normalisasiBaris(dataPengeluaran),
+                ttdKetuaRTBase64: ttdKetuaRTBase64 || "",
+                ttdBendaharaBase64: ttdBendaharaBase64 || "",
+                humas: normalisasiBarisHumas(dataHumas),
+                pengeluaranPerBulan: dataPengeluaranPerBulan,
+                pengeluaran: konversiKeFormatLama12Bulan(dataPengeluaranPerBulan),
+                statusTutupBulan: statusTutupBulan,
                 updatedAt: Date.now()
             };
         }
 
         function terapkanStateKeForm(parsed, renderUlangTabelInput = true) {
             if (!parsed) return;
-            if (parsed.tahun !== undefined) document.getElementById('inputTahun').value = parsed.tahun;
             if (parsed.saldoAwal !== undefined) document.getElementById('inputSaldoAwal').value = parsed.saldoAwal;
             if (parsed.ketuaRT !== undefined) document.getElementById('inputKetuaRT').value = String(parsed.ketuaRT).toUpperCase();
             if (parsed.bendahara !== undefined) document.getElementById('inputBendahara').value = String(parsed.bendahara).toUpperCase();
-            if (parsed.tanggalCetak) {
-                document.getElementById('inputTanggalCetak').value = String(parsed.tanggalCetak).toUpperCase();
-            } else if (!document.getElementById('inputTanggalCetak').value) {
-                document.getElementById('inputTanggalCetak').value = getTanggalHariIniFormat();
-            }
-            if (Array.isArray(parsed.humas)) dataHumas = normalisasiBaris(parsed.humas);
-            if (Array.isArray(parsed.pengeluaran)) dataPengeluaran = normalisasiBaris(parsed.pengeluaran);
+            if (parsed.ttdKetuaRTBase64) ttdKetuaRTBase64 = parsed.ttdKetuaRTBase64;
+            if (parsed.ttdBendaharaBase64) ttdBendaharaBase64 = parsed.ttdBendaharaBase64;
+            terapkanGambarTTDKeDOM();
+
+            if (Array.isArray(parsed.humas)) dataHumas = normalisasiBarisHumas(parsed.humas);
+            dataPengeluaranPerBulan = normalisasiPengeluaranPerBulan(parsed);
+            statusTutupBulan = normalisasiStatusTutup(parsed.statusTutupBulan);
 
             if (renderUlangTabelInput) {
                 renderSemua();
@@ -404,10 +588,19 @@
             }
         }
 
+        function getStorageKeyTahun(thn) {
+            return `rt002_master_data_${thn}`;
+        }
+
+        function getFirebasePathTahun(thn) {
+            return `kas_rt_002_012/tahun_${thn}`;
+        }
+
         function kirimKeFirebase(renderUlangTabelInput = true) {
             const state = ambilStateSaatIni();
+            const thn = state.tahun;
             try {
-                localStorage.setItem('rt002_master_data', JSON.stringify(state));
+                localStorage.setItem(getStorageKeyTahun(thn), JSON.stringify(state));
                 const encodedData = btoa(encodeURIComponent(JSON.stringify(state)));
                 document.getElementById('dataMasterInjected').setAttribute('data-content', encodedData);
             } catch (e) {}
@@ -422,8 +615,8 @@
             if (dbRef) {
                 sedangMenulis = true;
                 clearTimeout(timerTulis);
-                dbRef.set(state).then(() => {
-                    document.getElementById('labelStatusSimpan').innerText = "✅ TERSINKRON REAL-TIME KE FIREBASE (HP & LAPTOP)";
+                dbRef.update(state).then(() => {
+                    document.getElementById('labelStatusSimpan').innerText = `✅ TERSINKRON REAL-TIME TAHUN ${thn} KE FIREBASE (HP & LAPTOP)`;
                     timerTulis = setTimeout(() => { sedangMenulis = false; }, 400);
                 }).catch((err) => {
                     sedangMenulis = false;
@@ -432,24 +625,110 @@
             }
         }
 
-        function initFirebaseListener() {
+        function hitungSaldoAkhirDariState(st) {
+            if (!st) return 0;
+            let saldo = Number(st.saldoAwal) || 0;
+            const humasList = normalisasiBarisHumas(st.humas || []);
+            const keluarList = normalisasiPengeluaranPerBulan(st);
+            for (let b = 0; b < 12; b++) {
+                const m = humasList.reduce((s, item) => s + (Number(item.bulan[b]) || 0), 0);
+                const k = (keluarList[b] || []).reduce((s, item) => s + (Number(item.nominal) || 0), 0);
+                saldo += (m - k);
+            }
+            return saldo;
+        }
+
+        function apakahTahunMasihKosongTransaksi(st) {
+            if (!st) return true;
+            const humasList = normalisasiBarisHumas(st.humas || []);
+            const keluarList = normalisasiPengeluaranPerBulan(st);
+            for (let b = 0; b < 12; b++) {
+                const m = humasList.reduce((s, item) => s + (Number(item.bulan[b]) || 0), 0);
+                const k = (keluarList[b] || []).reduce((s, item) => s + (Number(item.nominal) || 0), 0);
+                if (m > 0 || k > 0) return false;
+            }
+            return true;
+        }
+
+        function sambungkanFirebaseTahun(thn, saldoAwalOtomatis = null) {
+            tahunAktif = thn;
             try {
                 if (!firebase.apps.length) {
                     firebase.initializeApp(firebaseConfig);
                 }
-                dbRef = firebase.database().ref("kas_rt_002_012/master");
+                if (dbRef) {
+                    dbRef.off();
+                }
+
+                const db = firebase.database();
+                dbRef = db.ref(getFirebasePathTahun(thn));
 
                 dbRef.on("value", (snapshot) => {
                     if (sedangMenulis) return;
                     const cloudData = snapshot.val();
                     if (cloudData) {
                         terapkanStateKeForm(cloudData, true);
+
+                        // Jika tahun > 2026 masih belum memiliki transaksi pemasukan/pengeluaran,
+                        // selalu sinkronkan saldo awalnya dengan saldo akhir Desember tahun sebelumnya
+                        if (thn > 2026 && apakahTahunMasihKosongTransaksi(cloudData)) {
+                            const terapkanSaldoWarisan = (saldoWarisan) => {
+                                if (Number(cloudData.saldoAwal) !== Number(saldoWarisan)) {
+                                    document.getElementById('inputSaldoAwal').value = saldoWarisan;
+                                    kirimKeFirebase(true);
+                                }
+                            };
+                            if (saldoAwalOtomatis !== null) {
+                                terapkanSaldoWarisan(saldoAwalOtomatis);
+                            } else {
+                                db.ref(getFirebasePathTahun(thn - 1)).once("value").then((prevSnap) => {
+                                    const prevData = prevSnap.val();
+                                    if (prevData) {
+                                        terapkanSaldoWarisan(hitungSaldoAkhirDariState(prevData));
+                                    }
+                                });
+                            }
+                        }
+
                         try {
-                            localStorage.setItem('rt002_master_data', JSON.stringify(cloudData));
+                            localStorage.setItem(getStorageKeyTahun(thn), JSON.stringify(ambilStateSaatIni()));
                         } catch (e) {}
-                        document.getElementById('labelStatusSimpan').innerText = "✅ TERHUBUNG REAL-TIME KE FIREBASE (HP & LAPTOP)";
+                        document.getElementById('labelStatusSimpan').innerText = `✅ TERHUBUNG REAL-TIME TAHUN ${thn} KE FIREBASE (HP & LAPTOP)`;
+                    } else if (thn === 2026) {
+                        db.ref("kas_rt_002_012/master").once("value").then((legacySnap) => {
+                            const legacyData = legacySnap.val();
+                            if (legacyData) {
+                                terapkanStateKeForm(legacyData, true);
+                                kirimKeFirebase(true);
+                            } else {
+                                kirimKeFirebase(true);
+                            }
+                        });
                     } else {
-                        kirimKeFirebase(true);
+                        const namaHumasBersih = dataHumas.map(h => ({
+                            nama: h.nama,
+                            ket: h.ket,
+                            bulan: new Array(12).fill(0)
+                        }));
+                        dataHumas = namaHumasBersih.length > 0 ? namaHumasBersih : JSON.parse(JSON.stringify(defaultHumasTemplate));
+                        dataPengeluaranPerBulan = Array.from({ length: 12 }, () => []);
+                        statusTutupBulan = new Array(12).fill(false);
+
+                        if (saldoAwalOtomatis !== null) {
+                            document.getElementById('inputSaldoAwal').value = saldoAwalOtomatis;
+                            kirimKeFirebase(true);
+                        } else {
+                            db.ref(getFirebasePathTahun(thn - 1)).once("value").then((prevSnap) => {
+                                const prevData = prevSnap.val();
+                                if (prevData) {
+                                    document.getElementById('inputSaldoAwal').value = hitungSaldoAkhirDariState(prevData);
+                                    if (prevData.ttdKetuaRTBase64) ttdKetuaRTBase64 = prevData.ttdKetuaRTBase64;
+                                    if (prevData.ttdBendaharaBase64) ttdBendaharaBase64 = prevData.ttdBendaharaBase64;
+                                    terapkanGambarTTDKeDOM();
+                                }
+                                kirimKeFirebase(true);
+                            });
+                        }
                     }
                 }, (err) => {
                     document.getElementById('labelStatusSimpan').innerText = "⚠️ KONEKSI FIREBASE TERKENDALA: " + err.message;
@@ -459,20 +738,34 @@
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            if (!document.getElementById('inputTanggalCetak').value) {
-                document.getElementById('inputTanggalCetak').value = getTanggalHariIniFormat();
-            }
+        function gantiTahunLaporan() {
+            const thnBaru = Number(document.getElementById('inputTahun').value) || new Date().getFullYear();
+            if (thnBaru === tahunAktif) return;
 
-            const savedData = localStorage.getItem('rt002_master_data');
-            if (savedData) {
+            const saldoAkhirTahunIni = thnBaru === tahunAktif + 1
+                ? hitungSaldoAkhirDariState(ambilStateSaatIni())
+                : null;
+
+            sambungkanFirebaseTahun(thnBaru, saldoAkhirTahunIni);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const sekarang = new Date();
+            const bulanSekarang = sekarang.getMonth();
+            const tahunSekarang = sekarang.getFullYear();
+
+            document.getElementById('inputTahun').value = tahunSekarang;
+            document.getElementById('inputTanggalCetak').value = getTanggalHariIniFormat();
+
+            const savedTahun = localStorage.getItem(getStorageKeyTahun(tahunSekarang)) || localStorage.getItem('rt002_master_data');
+            if (savedTahun) {
                 try {
-                    terapkanStateKeForm(JSON.parse(savedData), false);
+                    terapkanStateKeForm(JSON.parse(savedTahun), false);
                 } catch (e) {}
             }
 
-            inisialisasiAwal();
-            initFirebaseListener();
+            inisialisasiAwal(bulanSekarang);
+            sambungkanFirebaseTahun(tahunSekarang);
         });
 
         function formatRp(angka) {
@@ -484,7 +777,7 @@
         }
 
         function getTahun() {
-            return Number(document.getElementById('inputTahun').value) || 2026;
+            return Number(document.getElementById('inputTahun').value) || new Date().getFullYear();
         }
 
         function bukaTab(idTab) {
@@ -509,30 +802,39 @@
 
         function simpanMasterPermanen() {
             kirimKeFirebase(false);
+            const thn = getTahun();
             let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
             const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Master_Kas_RT_002_Lengkap.html';
+            a.download = `Master_Kas_RT_002_Tahun_${thn}.html`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-            alert("FILE BACKUP BERHASIL DI-DOWNLOAD.");
+            alert(`FILE BACKUP TAHUN ${thn} BERHASIL DI-DOWNLOAD.`);
         }
 
-        function inisialisasiAwal() {
-            let select = document.getElementById('pilihBulanLaporan');
-            if (select.options.length === 0) {
-                namaBulan.forEach((b, i) => select.add(new Option(b.toUpperCase(), i)));
+        function inisialisasiAwal(bulanDefault = 0) {
+            let selectLaporan = document.getElementById('pilihBulanLaporan');
+            if (selectLaporan.options.length === 0) {
+                namaBulan.forEach((b, i) => selectLaporan.add(new Option(b.toUpperCase(), i)));
             }
+            selectLaporan.value = bulanDefault;
+
+            let selectPengeluaran = document.getElementById('pilihBulanPengeluaran');
+            if (selectPengeluaran.options.length === 0) {
+                namaBulan.forEach((b, i) => selectPengeluaran.add(new Option(b.toUpperCase(), i)));
+            }
+            selectPengeluaran.value = bulanDefault;
+
             renderSemua();
         }
 
         function renderSemua() {
             renderTabelInput('isiTabelHumas', dataHumas, 'humas');
-            renderTabelInput('isiTabelPengeluaran', dataPengeluaran, 'pengeluaran');
+            renderTabelPengeluaranBulanan();
             renderRekapTahunan();
             renderLaporan();
         }
@@ -560,9 +862,8 @@
                     `;
                 });
 
-                let warnaTotal = tipe === 'humas' ? 'text-blue-700 bg-blue-50/50' : 'text-rose-700 bg-rose-50/50';
                 html += `
-                        <td class="p-2 text-right font-bold border-r border-slate-200 ${warnaTotal}">${formatRp(totalBaris)}</td>
+                        <td class="p-2 text-right font-bold border-r border-slate-200 text-blue-700 bg-blue-50/50">${formatRp(totalBaris)}</td>
                         <td class="p-1 text-center">
                             <button onclick="hapusBarisData('${tipe}', ${rIdx})" class="px-2 py-1 bg-red-100 text-red-600 rounded hover:bg-red-200 font-bold text-[10px] cursor-pointer">HAPUS</button>
                         </td>
@@ -573,18 +874,16 @@
         }
 
         function updateData(tipe, rIdx, key, val) {
-            (tipe === 'humas' ? dataHumas : dataPengeluaran)[rIdx][key] = val.toUpperCase();
+            dataHumas[rIdx][key] = val.toUpperCase();
             kirimKeFirebase(false);
         }
 
         function updateBulan(tipe, rIdx, bIdx, val) {
             let bersih = String(val).replace(/[^0-9]/g, '');
-            (tipe === 'humas' ? dataHumas : dataPengeluaran)[rIdx].bulan[bIdx] = Number(bersih) || 0;
+            dataHumas[rIdx].bulan[bIdx] = Number(bersih) || 0;
 
-            let list = tipe === 'humas' ? dataHumas : dataPengeluaran;
-            let total = list[rIdx].bulan.reduce((s, n) => s + n, 0);
-            let tbodyId = tipe === 'humas' ? 'isiTabelHumas' : 'isiTabelPengeluaran';
-            let rows = document.getElementById(tbodyId).children;
+            let total = dataHumas[rIdx].bulan.reduce((s, n) => s + n, 0);
+            let rows = document.getElementById('isiTabelHumas').children;
 
             if (rows[rIdx]) {
                 let totalCell = rows[rIdx].children[14];
@@ -596,18 +895,148 @@
         }
 
         function tambahBarisData(tipe) {
-            if (tipe === 'humas') {
-                dataHumas.push({ nama: 'HUMAS BARU', ket: 'BLOK ...', bulan: new Array(12).fill(0) });
-            } else {
-                dataPengeluaran.push({ nama: 'KATEGORI BARU', ket: 'KETERANGAN ...', bulan: new Array(12).fill(0) });
-            }
+            dataHumas.push({ nama: 'HUMAS BARU', ket: 'BLOK ...', bulan: new Array(12).fill(0) });
             kirimKeFirebase(true);
         }
 
         function hapusBarisData(tipe, rIdx) {
             if (confirm("HAPUS BARIS INI?")) {
-                (tipe === 'humas' ? dataHumas : dataPengeluaran).splice(rIdx, 1);
+                dataHumas.splice(rIdx, 1);
                 kirimKeFirebase(true);
+            }
+        }
+
+        function getTotalPengeluaranBulan(bIdx) {
+            const daftar = dataPengeluaranPerBulan[bIdx] || [];
+            return daftar.reduce((sum, item) => sum + (Number(item.nominal) || 0), 0);
+        }
+
+        function renderTabelPengeluaranBulanan() {
+            const bIdx = Number(document.getElementById('pilihBulanPengeluaran').value) || 0;
+            const daftar = dataPengeluaranPerBulan[bIdx] || [];
+            const terkunci = statusTutupBulan[bIdx];
+
+            const badge = document.getElementById('badgeStatusBulanPengeluaran');
+            const btnTambah = document.getElementById('btnTambahPengeluaran');
+            const btnTutup = document.getElementById('btnTutupBulanPengeluaran');
+
+            if (terkunci) {
+                badge.innerText = `🔒 BULAN ${namaBulan[bIdx]} SUDAH DI-CLOSE`;
+                badge.className = "px-3 py-2 rounded-xl text-xs font-bold bg-rose-100 text-rose-800";
+                btnTambah.disabled = true;
+                btnTambah.className = "px-4 py-2 bg-slate-300 text-slate-500 rounded-xl text-xs font-bold cursor-not-allowed";
+                btnTutup.innerText = "🔓 BUKA KEMBALI BULAN INI";
+                btnTutup.className = "px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow transition cursor-pointer";
+            } else {
+                badge.innerText = `🟢 BULAN ${namaBulan[bIdx]} AKTIF`;
+                badge.className = "px-3 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800";
+                btnTambah.disabled = false;
+                btnTambah.className = "px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow transition cursor-pointer";
+                btnTutup.innerText = bIdx < 11
+                    ? `🔒 TUTUP ${namaBulan[bIdx]} & BUKA ${namaBulan[bIdx + 1]}`
+                    : `🔒 TUTUP BULAN ${namaBulan[bIdx]}`;
+                btnTutup.className = "px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold shadow transition cursor-pointer";
+            }
+
+            let html = '';
+            let totalBulan = 0;
+
+            if (daftar.length === 0) {
+                html = `
+                    <tr>
+                        <td colspan="5" class="p-6 text-center text-slate-400 font-semibold italic">
+                            BELUM ADA ITEM PENGELUARAN UNTUK BULAN ${namaBulan[bIdx]}. KLIK "+ TAMBAH PENGELUARAN" UNTUK MENGINPUT.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                daftar.forEach((item, idx) => {
+                    const nom = Number(item.nominal) || 0;
+                    totalBulan += nom;
+                    const disabledAttr = terkunci ? 'disabled' : '';
+                    const inputStyle = terkunci ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-white focus:border-blue-500 focus:bg-blue-50';
+
+                    html += `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-2 border-r border-slate-200 text-center font-bold text-slate-600">${idx + 1}</td>
+                            <td class="p-1.5 border-r border-slate-200">
+                                <input type="text" ${disabledAttr} value="${item.nama}" placeholder="CONTOH: KEBERSIHAN / KEAMANAN / SOSIAL" oninput="updateItemPengeluaran(${bIdx}, ${idx}, 'nama', this.value)" class="p-2 border border-slate-300 rounded text-xs font-semibold w-full ${inputStyle}">
+                            </td>
+                            <td class="p-1.5 border-r border-slate-200">
+                                <input type="text" ${disabledAttr} value="${item.ket}" placeholder="DETAIL KETERANGAN PENGELUARAN" oninput="updateItemPengeluaran(${bIdx}, ${idx}, 'ket', this.value)" class="p-2 border border-slate-300 rounded text-xs w-full ${inputStyle}">
+                            </td>
+                            <td class="p-1.5 border-r border-slate-200 bg-rose-50/40">
+                                <input type="text" inputmode="numeric" ${disabledAttr} value="${nom}" oninput="updateItemPengeluaran(${bIdx}, ${idx}, 'nominal', this.value)" onfocus="if(this.value=='0') this.value=''" class="input-manual p-2 border border-slate-300 rounded text-xs text-right font-bold text-rose-700 w-full ${inputStyle}">
+                            </td>
+                            <td class="p-1.5 text-center">
+                                ${terkunci
+                                    ? '<span class="text-[10px] font-bold text-slate-400">TERKUNCI</span>'
+                                    : `<button onclick="hapusItemPengeluaran(${bIdx}, ${idx})" class="px-2.5 py-1.5 bg-red-100 text-red-600 rounded hover:bg-red-200 font-bold text-[10px] cursor-pointer">HAPUS</button>`
+                                }
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            document.getElementById('isiTabelPengeluaran').innerHTML = html;
+            document.getElementById('totalPengeluaranBulanIni').innerText = formatRp(totalBulan);
+        }
+
+        function tambahBarisPengeluaranBulan() {
+            const bIdx = Number(document.getElementById('pilihBulanPengeluaran').value) || 0;
+            if (statusTutupBulan[bIdx]) return;
+            if (!Array.isArray(dataPengeluaranPerBulan[bIdx])) {
+                dataPengeluaranPerBulan[bIdx] = [];
+            }
+            dataPengeluaranPerBulan[bIdx].push({
+                nama: '',
+                ket: '',
+                nominal: 0
+            });
+            kirimKeFirebase(true);
+        }
+
+        function updateItemPengeluaran(bIdx, idx, key, val) {
+            if (statusTutupBulan[bIdx]) return;
+            if (key === 'nominal') {
+                const bersih = String(val).replace(/[^0-9]/g, '');
+                dataPengeluaranPerBulan[bIdx][idx].nominal = Number(bersih) || 0;
+                document.getElementById('totalPengeluaranBulanIni').innerText = formatRp(getTotalPengeluaranBulan(bIdx));
+            } else {
+                dataPengeluaranPerBulan[bIdx][idx][key] = val.toUpperCase();
+            }
+            kirimKeFirebase(false);
+        }
+
+        function hapusItemPengeluaran(bIdx, idx) {
+            if (statusTutupBulan[bIdx]) return;
+            if (confirm("HAPUS ITEM PENGELUARAN INI?")) {
+                dataPengeluaranPerBulan[bIdx].splice(idx, 1);
+                kirimKeFirebase(true);
+            }
+        }
+
+        function toggleTutupBulanPengeluaran() {
+            const bIdx = Number(document.getElementById('pilihBulanPengeluaran').value) || 0;
+            if (!statusTutupBulan[bIdx]) {
+                const pesan = bIdx < 11
+                    ? `TUTUP (CLOSE) PENGELUARAN BULAN ${namaBulan[bIdx]} DAN BUKA LEMBAR BARU UNTUK BULAN ${namaBulan[bIdx + 1]}?`
+                    : `TUTUP (CLOSE) PENGELUARAN BULAN ${namaBulan[bIdx]}?`;
+                if (confirm(pesan)) {
+                    statusTutupBulan[bIdx] = true;
+                    if (bIdx < 11) {
+                        const bulanBerikutnya = bIdx + 1;
+                        document.getElementById('pilihBulanPengeluaran').value = bulanBerikutnya;
+                        document.getElementById('pilihBulanLaporan').value = bulanBerikutnya;
+                    }
+                    kirimKeFirebase(true);
+                }
+            } else {
+                if (confirm(`BUKA KEMBALI PENGELUARAN BULAN ${namaBulan[bIdx]} AGAR BISA DIEDIT?`)) {
+                    statusTutupBulan[bIdx] = false;
+                    kirimKeFirebase(true);
+                }
             }
         }
 
@@ -618,11 +1047,12 @@
             document.getElementById('judulLaporanResmi').innerText = `LAPORAN KAS RT PERIODE ${namaBulan[bIdx].toUpperCase()} ${tahun}`;
             document.getElementById('ttdKetuaRT').innerText = document.getElementById('inputKetuaRT').value.toUpperCase();
             document.getElementById('ttdBendahara').innerText = document.getElementById('inputBendahara').value.toUpperCase();
+            terapkanGambarTTDKeDOM();
 
             let saldoSebelumnya = getNum('inputSaldoAwal');
             for (let i = 0; i < bIdx; i++) {
                 let p = dataHumas.reduce((sum, item) => sum + item.bulan[i], 0);
-                let k = dataPengeluaran.reduce((sum, item) => sum + item.bulan[i], 0);
+                let k = getTotalPengeluaranBulan(i);
                 saldoSebelumnya += (p - k);
             }
 
@@ -688,17 +1118,18 @@
             let totKeluar = 0;
             let adaPengeluaran = false;
             let noKeluar = 1;
+            const daftarPengeluaranBulan = dataPengeluaranPerBulan[bIdx] || [];
 
-            dataPengeluaran.forEach((item) => {
-                let k = item.bulan[bIdx];
-                if (k > 0) {
+            daftarPengeluaranBulan.forEach((item) => {
+                let k = Number(item.nominal) || 0;
+                if (k > 0 || item.nama) {
                     adaPengeluaran = true;
                     totKeluar += k;
                     html += `
                         <tr>
                             <td class="p-1.5 border border-slate-400 text-center">${noKeluar++}</td>
-                            <td class="p-1.5 border border-slate-400 font-medium text-slate-800">${item.nama}</td>
-                            <td class="p-1.5 border border-slate-400 text-slate-600">${item.ket}</td>
+                            <td class="p-1.5 border border-slate-400 font-medium text-slate-800">${item.nama || '-'}</td>
+                            <td class="p-1.5 border border-slate-400 text-slate-600">${item.ket || '-'}</td>
                             <td class="p-1.5 border border-slate-400"></td>
                             <td class="p-1.5 border border-slate-400 text-right font-semibold text-rose-700">${formatRp(k)}</td>
                             <td class="p-1.5 border border-slate-400 text-center">-</td>
@@ -751,7 +1182,7 @@
 
             namaBulan.forEach((b, i) => {
                 let m = dataHumas.reduce((sum, item) => sum + item.bulan[i], 0);
-                let k = dataPengeluaran.reduce((sum, item) => sum + item.bulan[i], 0);
+                let k = getTotalPengeluaranBulan(i);
 
                 saldoAkumulasi += (m - k);
                 tMasukTahun += m;
