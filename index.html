@@ -66,6 +66,9 @@
                     <p id="labelStatusSimpan" class="text-xs text-emerald-100 mt-0.5">🔄 MENGHUBUNGKAN KE FIREBASE REALTIME DATABASE...</p>
                 </div>
                 <div class="flex flex-wrap gap-2 items-center flex-shrink-0">
+                    <button onclick="bukaModalSetting()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
+                        ⚙️ SETTING
+                    </button>
                     <button onclick="simpanTumpuk()" id="btnSimpanMaster" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
                         💾 SINKRONKAN SEKARANG
                     </button>
@@ -85,38 +88,21 @@
                 <div class="w-12 sm:w-16 flex-shrink-0"></div>
             </div>
 
-            <div class="flex flex-wrap justify-center items-center gap-4 pt-4 border-t border-slate-100">
+            <div class="flex flex-wrap justify-center items-end gap-4 pt-4 border-t border-slate-100">
                 <div class="flex flex-col items-start gap-1">
                     <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">TAHUN LAPORAN</label>
-                    <input type="number" id="inputTahun" value="2026" onchange="gantiTahunLaporan()" class="w-24 p-2 text-center font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                    <input type="number" id="inputTahun" value="2026" onchange="gantiTahunLaporan()" class="w-28 p-2 text-center font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
                 </div>
                 <div class="flex flex-col items-start gap-1">
                     <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">SALDO AWAL TAHUN (RP)</label>
-                    <input type="number" id="inputSaldoAwal" value="14755000" oninput="kirimKeFirebase(false)" class="w-40 p-2 text-right font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                    <input type="number" id="inputSaldoAwal" value="14755000" oninput="kirimKeFirebase(false)" class="w-44 p-2 text-right font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
                 </div>
-                <div class="flex flex-col items-start gap-1">
-                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">NAMA KETUA RT</label>
-                    <input type="text" id="inputKetuaRT" value="AGUS SUNARYO" oninput="kirimKeFirebase(false)" class="w-44 p-2 font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                <div class="flex flex-col justify-end">
+                    <button onclick="bukaModalSetting()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold rounded-xl text-sm transition flex items-center gap-2 cursor-pointer">
+                        ⚙️ SETTING PENGURUS & TTD
+                    </button>
                 </div>
-                <div class="flex flex-col items-start gap-1">
-                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">NAMA BENDAHARA</label>
-                    <input type="text" id="inputBendahara" value="BENDAHARA RT" oninput="kirimKeFirebase(false)" class="w-44 p-2 font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-slate-50">
-                </div>
-                <div class="flex flex-col items-start gap-1">
-                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">GAMBAR TTD KETUA RT</label>
-                    <label class="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">
-                        📎 PILIH TTD RT
-                        <input type="file" accept="image/*" onchange="unggahGambarTTD('rt', this)" class="hidden">
-                    </label>
-                </div>
-                <div class="flex flex-col items-start gap-1">
-                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">GAMBAR TTD BENDAHARA</label>
-                    <label class="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">
-                        📎 PILIH TTD BENDAHARA
-                        <input type="file" accept="image/*" onchange="unggahGambarTTD('bendahara', this)" class="hidden">
-                    </label>
-                </div>
-                <div class="flex flex-col justify-end pb-0.5">
+                <div class="flex flex-col justify-end">
                     <button onclick="buatWebWarga()" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm shadow-md transition flex items-center gap-2 cursor-pointer">
                         🌐 BUAT WEB WARGA (HTML)
                     </button>
@@ -212,10 +198,9 @@
                         <p class="font-semibold text-slate-800">MENGETAHUI,<br>KETUA RT 002 / RW 012</p>
                         <div class="h-24 w-44 flex items-center justify-center my-1 relative bg-white">
                             <img id="imgTtdKetuaRT" src="" alt="TTD KETUA RT" class="max-h-24 w-auto object-contain hidden">
-                            <label id="placeholderTtdRT" class="no-print cursor-pointer border border-dashed border-slate-300 rounded-lg px-3 py-2 text-[10px] text-slate-400 hover:border-blue-400 hover:text-blue-600">
-                                + KLIK PASANG TTD & STEMPEL RT
-                                <input type="file" accept="image/*" onchange="unggahGambarTTD('rt', this)" class="hidden">
-                            </label>
+                            <button type="button" onclick="bukaModalSetting()" id="placeholderTtdRT" class="no-print cursor-pointer border border-dashed border-slate-300 rounded-lg px-3 py-2 text-[10px] text-slate-400 hover:border-blue-400 hover:text-blue-600">
+                                ⚙️ ATUR TTD DI MENU SETTING
+                            </button>
                         </div>
                         <p id="ttdKetuaRT" class="font-bold underline text-slate-900 uppercase tracking-wide"></p>
                     </div>
@@ -228,10 +213,9 @@
                         </p>
                         <div class="h-24 w-44 flex items-center justify-center my-1 relative bg-white">
                             <img id="imgTtdBendahara" src="" alt="TTD BENDAHARA" class="max-h-24 w-auto object-contain hidden">
-                            <label id="placeholderTtdBendahara" class="no-print cursor-pointer border border-dashed border-slate-300 rounded-lg px-3 py-2 text-[10px] text-slate-400 hover:border-blue-400 hover:text-blue-600">
-                                + KLIK PASANG TTD BENDAHARA
-                                <input type="file" accept="image/*" onchange="unggahGambarTTD('bendahara', this)" class="hidden">
-                            </label>
+                            <button type="button" onclick="bukaModalSetting()" id="placeholderTtdBendahara" class="no-print cursor-pointer border border-dashed border-slate-300 rounded-lg px-3 py-2 text-[10px] text-slate-400 hover:border-blue-400 hover:text-blue-600">
+                                ⚙️ ATUR TTD DI MENU SETTING
+                            </button>
                         </div>
                         <p id="ttdBendahara" class="font-bold underline text-slate-900 uppercase tracking-wide"></p>
                     </div>
@@ -348,6 +332,79 @@
 
     </div>
 
+    <!-- MODAL SETTING PENGURUS & TTD -->
+    <div id="modalSetting" onclick="if(event.target === this) tutupModalSetting()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
+                <div>
+                    <h3 class="font-extrabold text-base tracking-wide">⚙️ SETTING PENGURUS & TANDA TANGAN</h3>
+                    <p class="text-[11px] text-slate-300 mt-0.5">PENGATURAN INI OTOMATIS TERSIMPAN & TERSINKRON KE CLOUD</p>
+                </div>
+                <button onclick="tutupModalSetting()" class="text-slate-300 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- KOLOM KETUA RT -->
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">NAMA KETUA RT</label>
+                            <input type="text" id="inputKetuaRT" value="AGUS SUNARYO" oninput="kirimKeFirebase(false)" class="w-full p-2.5 font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-white">
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">GAMBAR TTD & STEMPEL KETUA RT</label>
+                            <div class="h-28 w-full bg-white border border-dashed border-slate-300 rounded-xl flex items-center justify-center p-2 overflow-hidden">
+                                <img id="previewSettingTtdRT" src="" alt="PREVIEW TTD RT" class="max-h-24 w-auto object-contain hidden">
+                                <span id="emptySettingTtdRT" class="text-[11px] text-slate-400 font-semibold">BELUM ADA GAMBAR TTD</span>
+                            </div>
+                            <div class="flex gap-2 pt-1">
+                                <label class="flex-1 text-center px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold cursor-pointer transition">
+                                    📎 PILIH / UBAH TTD RT
+                                    <input type="file" accept="image/*" onchange="unggahGambarTTD('rt', this)" class="hidden">
+                                </label>
+                                <button type="button" onclick="hapusGambarTTD('rt')" id="btnHapusTtdRT" class="hidden px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-xl text-xs font-bold cursor-pointer transition">
+                                    🗑️ HAPUS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM BENDAHARA -->
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">NAMA BENDAHARA RT</label>
+                            <input type="text" id="inputBendahara" value="BENDAHARA RT" oninput="kirimKeFirebase(false)" class="w-full p-2.5 font-bold border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 bg-white">
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">GAMBAR TTD BENDAHARA</label>
+                            <div class="h-28 w-full bg-white border border-dashed border-slate-300 rounded-xl flex items-center justify-center p-2 overflow-hidden">
+                                <img id="previewSettingTtdBendahara" src="" alt="PREVIEW TTD BENDAHARA" class="max-h-24 w-auto object-contain hidden">
+                                <span id="emptySettingTtdBendahara" class="text-[11px] text-slate-400 font-semibold">BELUM ADA GAMBAR TTD</span>
+                            </div>
+                            <div class="flex gap-2 pt-1">
+                                <label class="flex-1 text-center px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold cursor-pointer transition">
+                                    📎 PILIH / UBAH TTD
+                                    <input type="file" accept="image/*" onchange="unggahGambarTTD('bendahara', this)" class="hidden">
+                                </label>
+                                <button type="button" onclick="hapusGambarTTD('bendahara')" id="btnHapusTtdBendahara" class="hidden px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-xl text-xs font-bold cursor-pointer transition">
+                                    🗑️ HAPUS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 px-6 py-3.5 border-t border-slate-200 flex justify-end gap-2">
+                <button onclick="simpanDanTutupSetting()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition cursor-pointer">
+                    ✅ SIMPAN & TUTUP SETTING
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div id="dataMasterInjected" data-content="" style="display:none"></div>
 
     <!-- LIBRARY FIREBASE REALTIME DATABASE -->
@@ -385,6 +442,24 @@
         let sedangMenulis = false;
         let timerTulis = null;
 
+        function bukaModalSetting() {
+            terapkanGambarTTDKeDOM();
+            const modal = document.getElementById('modalSetting');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function tutupModalSetting() {
+            const modal = document.getElementById('modalSetting');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function simpanDanTutupSetting() {
+            kirimKeFirebase(false);
+            tutupModalSetting();
+        }
+
         function getTanggalHariIniFormat() {
             const tgl = new Date();
             const hari = tgl.getDate();
@@ -394,27 +469,80 @@
         }
 
         function terapkanGambarTTDKeDOM() {
+            // Laporan Utama - Ketua RT
             const imgRT = document.getElementById('imgTtdKetuaRT');
             const phRT = document.getElementById('placeholderTtdRT');
+            // Modal Setting - Ketua RT
+            const prevRT = document.getElementById('previewSettingTtdRT');
+            const emptyRT = document.getElementById('emptySettingTtdRT');
+            const btnHapusRT = document.getElementById('btnHapusTtdRT');
+
             if (ttdKetuaRTBase64) {
                 imgRT.src = ttdKetuaRTBase64;
                 imgRT.classList.remove('hidden');
                 if (phRT) phRT.classList.add('hidden');
+
+                if (prevRT) {
+                    prevRT.src = ttdKetuaRTBase64;
+                    prevRT.classList.remove('hidden');
+                }
+                if (emptyRT) emptyRT.classList.add('hidden');
+                if (btnHapusRT) btnHapusRT.classList.remove('hidden');
             } else {
+                imgRT.src = '';
                 imgRT.classList.add('hidden');
                 if (phRT) phRT.classList.remove('hidden');
+
+                if (prevRT) {
+                    prevRT.src = '';
+                    prevRT.classList.add('hidden');
+                }
+                if (emptyRT) emptyRT.classList.remove('hidden');
+                if (btnHapusRT) btnHapusRT.classList.add('hidden');
             }
 
+            // Laporan Utama - Bendahara
             const imgBend = document.getElementById('imgTtdBendahara');
             const phBend = document.getElementById('placeholderTtdBendahara');
+            // Modal Setting - Bendahara
+            const prevBend = document.getElementById('previewSettingTtdBendahara');
+            const emptyBend = document.getElementById('emptySettingTtdBendahara');
+            const btnHapusBend = document.getElementById('btnHapusTtdBendahara');
+
             if (ttdBendaharaBase64) {
                 imgBend.src = ttdBendaharaBase64;
                 imgBend.classList.remove('hidden');
                 if (phBend) phBend.classList.add('hidden');
+
+                if (prevBend) {
+                    prevBend.src = ttdBendaharaBase64;
+                    prevBend.classList.remove('hidden');
+                }
+                if (emptyBend) emptyBend.classList.add('hidden');
+                if (btnHapusBend) btnHapusBend.classList.remove('hidden');
             } else {
+                imgBend.src = '';
                 imgBend.classList.add('hidden');
                 if (phBend) phBend.classList.remove('hidden');
+
+                if (prevBend) {
+                    prevBend.src = '';
+                    prevBend.classList.add('hidden');
+                }
+                if (emptyBend) emptyBend.classList.remove('hidden');
+                if (btnHapusBend) btnHapusBend.classList.add('hidden');
             }
+        }
+
+        function hapusGambarTTD(peran) {
+            if (!confirm(`HAPUS GAMBAR TTD ${peran === 'rt' ? 'KETUA RT' : 'BENDAHARA'}?`)) return;
+            if (peran === 'rt') {
+                ttdKetuaRTBase64 = "";
+            } else {
+                ttdBendaharaBase64 = "";
+            }
+            terapkanGambarTTDKeDOM();
+            kirimKeFirebase(false);
         }
 
         function unggahGambarTTD(peran, input) {
@@ -475,6 +603,7 @@
                     } else {
                         ttdBendaharaBase64 = dataUrl;
                     }
+                    input.value = '';
                     terapkanGambarTTDKeDOM();
                     kirimKeFirebase(false);
                 };
@@ -572,8 +701,8 @@
             if (parsed.saldoAwal !== undefined) document.getElementById('inputSaldoAwal').value = parsed.saldoAwal;
             if (parsed.ketuaRT !== undefined) document.getElementById('inputKetuaRT').value = String(parsed.ketuaRT).toUpperCase();
             if (parsed.bendahara !== undefined) document.getElementById('inputBendahara').value = String(parsed.bendahara).toUpperCase();
-            if (parsed.ttdKetuaRTBase64) ttdKetuaRTBase64 = parsed.ttdKetuaRTBase64;
-            if (parsed.ttdBendaharaBase64) ttdBendaharaBase64 = parsed.ttdBendaharaBase64;
+            if (parsed.ttdKetuaRTBase64 !== undefined) ttdKetuaRTBase64 = parsed.ttdKetuaRTBase64;
+            if (parsed.ttdBendaharaBase64 !== undefined) ttdBendaharaBase64 = parsed.ttdBendaharaBase64;
             terapkanGambarTTDKeDOM();
 
             if (Array.isArray(parsed.humas)) dataHumas = normalisasiBarisHumas(parsed.humas);
@@ -669,8 +798,6 @@
                     if (cloudData) {
                         terapkanStateKeForm(cloudData, true);
 
-                        // Jika tahun > 2026 masih belum memiliki transaksi pemasukan/pengeluaran,
-                        // selalu sinkronkan saldo awalnya dengan saldo akhir Desember tahun sebelumnya
                         if (thn > 2026 && apakahTahunMasihKosongTransaksi(cloudData)) {
                             const terapkanSaldoWarisan = (saldoWarisan) => {
                                 if (Number(cloudData.saldoAwal) !== Number(saldoWarisan)) {
