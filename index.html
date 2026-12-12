@@ -469,10 +469,8 @@
         }
 
         function terapkanGambarTTDKeDOM() {
-            // Laporan Utama - Ketua RT
             const imgRT = document.getElementById('imgTtdKetuaRT');
             const phRT = document.getElementById('placeholderTtdRT');
-            // Modal Setting - Ketua RT
             const prevRT = document.getElementById('previewSettingTtdRT');
             const emptyRT = document.getElementById('emptySettingTtdRT');
             const btnHapusRT = document.getElementById('btnHapusTtdRT');
@@ -501,10 +499,8 @@
                 if (btnHapusRT) btnHapusRT.classList.add('hidden');
             }
 
-            // Laporan Utama - Bendahara
             const imgBend = document.getElementById('imgTtdBendahara');
             const phBend = document.getElementById('placeholderTtdBendahara');
-            // Modal Setting - Bendahara
             const prevBend = document.getElementById('previewSettingTtdBendahara');
             const emptyBend = document.getElementById('emptySettingTtdBendahara');
             const btnHapusBend = document.getElementById('btnHapusTtdBendahara');
@@ -1357,49 +1353,398 @@
         }
 
         function buatWebWarga() {
-            let tahun = document.getElementById('inputTahun').value;
-            let bIdx = Number(document.getElementById('pilihBulanLaporan').value) || 0;
-            let namaBulanDipilih = namaBulan[bIdx];
-            let tMasuk = document.getElementById('lblTotalPemasukan').innerText;
-            let tKeluar = document.getElementById('lblTotalPengeluaran').innerText;
-            let sAkhir = document.getElementById('lblSaldoAkhir').innerText;
-            let kepatuhan = document.getElementById('lblKepatuhan').innerText;
+            const stateWarga = ambilStateSaatIni();
+            const bulanDipilih = Number(document.getElementById('pilihBulanLaporan').value) || 0;
+            const tahun = stateWarga.tahun;
+            const namaBulanDipilih = namaBulan[bulanDipilih];
+            const jsonStateAman = JSON.stringify(stateWarga).replace(/<\/script>/gi, '<\\/script>');
 
             let htmlIsi = `<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DASHBOARD KAS RT 002 - WARGA</title>
+    <title>LAPORAN KAS RT 002 / RW 012 - WARGA (${tahun})</title>
     <script src="https://cdn.tailwindcss.com"><\/script>
-    <style>* { text-transform: uppercase !important; }</style>
+    <style>
+        * { text-transform: uppercase !important; }
+        @page {
+            size: A4 portrait;
+            margin: 6mm;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #areaCetakWarga, #areaCetakWarga * { visibility: visible; }
+            #areaCetakWarga {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: white;
+                border: none;
+                box-shadow: none;
+            }
+            #areaCetakWarga .max-w-4xl {
+                max-width: 100% !important;
+                padding: 4px !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            #areaCetakWarga table th, #areaCetakWarga table td {
+                padding: 3px 6px !important;
+                font-size: 10px !important;
+            }
+            .no-print { display: none !important; }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
 </head>
-<body class="bg-slate-100 min-h-screen p-4 font-sans text-slate-800 flex items-center justify-center">
-    <div class="max-w-2xl w-full space-y-6">
-        <div class="bg-white p-6 rounded-3xl shadow-lg border text-center">
-            <h1 class="text-2xl font-extrabold">DASHBOARD KAS RT 002 / RW 012</h1>
-            <p>PERIODE: ${namaBulanDipilih} ${tahun}</p>
-            <p class="text-rose-600 font-bold">HANYA UNTUK DILIHAT</p>
+<body class="bg-slate-100 min-h-screen p-3 sm:p-6 font-sans text-slate-800">
+    <div class="max-w-6xl mx-auto space-y-6">
+
+        <!-- HEADER WARGA (READ-ONLY) -->
+        <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 text-center space-y-3 no-print">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-2 bg-slate-900 text-white px-4 py-3 rounded-xl">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 bg-amber-400 text-slate-950 font-black text-[10px] rounded-lg">MODE WARGA (HANYA LIHAT)</span>
+                    <span id="statusLiveWarga" class="text-[11px] text-emerald-300 font-semibold">● TERHUBUNG REAL-TIME</span>
+                </div>
+                <span class="text-xs font-bold text-slate-300">TAHUN ANGGARAN ${tahun}</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 pt-1">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Kabupaten_Bekasi.jpg" alt="LOGO KABUPATEN BEKASI" class="w-12 sm:w-16 h-auto object-contain mix-blend-multiply flex-shrink-0">
+                <div>
+                    <h2 class="text-xs font-bold tracking-widest text-blue-600 uppercase">PEMERINTAH DESA JATIREJA RT 002 / RW 012</h2>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">TRANSPARANSI LAPORAN KAS RT</h1>
+                    <p class="text-sm text-slate-500 mt-0.5">PERUM PERMATA CIKARANG TIMUR, KABUPATEN BEKASI</p>
+                </div>
+                <div class="w-12 sm:w-16 flex-shrink-0"></div>
+            </div>
         </div>
-        <div class="grid grid-cols-2 gap-4">
-            <div class="bg-white p-6 rounded-3xl text-center">
-                <p>TOTAL PEMASUKAN</p>
-                <p class="text-2xl font-black text-emerald-600">${tMasuk}</p>
+
+        <!-- KARTU RINGKASAN TAHUNAN -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-emerald-500">
+                <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">TOTAL PEMASUKAN (${tahun})</p>
+                <p id="wargaTotalPemasukan" class="text-lg sm:text-2xl font-black text-emerald-600 mt-1">RP 0</p>
             </div>
-            <div class="bg-white p-6 rounded-3xl text-center">
-                <p>TOTAL PENGELUARAN</p>
-                <p class="text-2xl font-black text-rose-600">${tKeluar}</p>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-rose-500">
+                <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">TOTAL PENGELUARAN (${tahun})</p>
+                <p id="wargaTotalPengeluaran" class="text-lg sm:text-2xl font-black text-rose-600 mt-1">RP 0</p>
             </div>
-            <div class="bg-white p-6 rounded-3xl text-center col-span-2">
-                <p>SALDO KAS</p>
-                <p class="text-4xl font-black text-blue-600">${sAkhir}</p>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500">
+                <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">SALDO KAS SAAT INI</p>
+                <p id="wargaSaldoAkhir" class="text-lg sm:text-2xl font-black text-blue-600 mt-1">RP 0</p>
             </div>
-            <div class="bg-white p-6 rounded-3xl text-center col-span-2">
-                <p>KEPATUHAN</p>
-                <p class="text-2xl font-black text-indigo-600">${kepatuhan}</p>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-indigo-500">
+                <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">RATA-RATA KEPATUHAN</p>
+                <p id="wargaKepatuhan" class="text-lg sm:text-2xl font-black text-indigo-600 mt-1">0%</p>
+            </div>
+        </div>
+
+        <!-- LAPORAN BULANAN WARGA (BISA GANTI BULAN & CETAK PDF) -->
+        <div id="areaCetakWarga" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-b border-slate-200 pb-3 no-print">
+                <div>
+                    <h3 class="text-base font-bold text-slate-800">LAPORAN KAS BULANAN RESMI</h3>
+                    <p class="text-xs text-slate-500">SILAKAN PILIH BULAN UNTUK MELIHAT RINCIAN ATAU MENCETAK PDF.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-bold text-slate-700">PILIH BULAN:</label>
+                        <select id="wargaPilihBulan" onchange="renderLaporanWarga()" class="bg-blue-50 border border-blue-300 text-blue-900 text-sm rounded-xl p-2 font-bold focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"></select>
+                    </div>
+                    <button onclick="window.print()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                        🖨️ CETAK / SIMPAN PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-3 bg-white p-4 sm:p-8 border border-slate-300 rounded-xl shadow-xs">
+                <!-- KOP SURAT -->
+                <div class="flex items-center border-b-2 border-slate-900 pb-2">
+                    <div class="w-12 sm:w-16 flex-shrink-0">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Kabupaten_Bekasi.jpg" alt="LOGO KABUPATEN BEKASI" class="w-full h-auto object-contain mix-blend-multiply">
+                    </div>
+                    <div class="flex-1 text-center space-y-0.5">
+                        <h4 class="font-bold text-slate-800 uppercase text-[10px] sm:text-xs tracking-wider">PEMERINTAH KABUPATEN BEKASI</h4>
+                        <h4 class="font-bold text-slate-800 uppercase text-[10px] sm:text-xs tracking-wider">KECAMATAN CIKARANG TIMUR — DESA JATIREJA</h4>
+                        <h2 class="font-extrabold text-slate-900 uppercase text-xs sm:text-sm tracking-wide">PENGURUS RT 002 / RW 012</h2>
+                        <p class="text-slate-700 text-[8px] sm:text-[9px] italic">SEKRETARIAT: PERUM PERMATA CIKARANG TIMUR, DESA JATIREJA, KAB. BEKASI</p>
+                    </div>
+                    <div class="w-12 sm:w-16 flex-shrink-0"></div>
+                </div>
+
+                <div class="text-center pb-1">
+                    <h1 id="wargaJudulLaporan" class="font-extrabold text-blue-900 text-xs sm:text-sm uppercase underline underline-offset-2">LAPORAN KAS RT</h1>
+                </div>
+
+                <table class="w-full text-left border-collapse text-[11px] sm:text-xs border border-slate-400">
+                    <thead>
+                        <tr class="bg-slate-200 text-slate-900 font-bold">
+                            <th class="p-1.5 border border-slate-400 text-center w-6">NO</th>
+                            <th class="p-1.5 border border-slate-400">URAIAN / KATEGORI</th>
+                            <th class="p-1.5 border border-slate-400">KETERANGAN DETAIL / BLOK</th>
+                            <th class="p-1.5 border border-slate-400 text-right w-24">PEMASUKAN (RP)</th>
+                            <th class="p-1.5 border border-slate-400 text-right w-24">PENGELUARAN (RP)</th>
+                            <th class="p-1.5 border border-slate-400 text-center w-20">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wargaIsiTabelLaporan" class="divide-y divide-slate-300"></tbody>
+                </table>
+
+                <!-- TANDA TANGAN (READ-ONLY) -->
+                <div class="pt-3 grid grid-cols-2 gap-4 text-center text-xs">
+                    <div class="flex flex-col items-center justify-between">
+                        <p class="font-semibold text-slate-800">MENGETAHUI,<br>KETUA RT 002 / RW 012</p>
+                        <div class="h-24 w-44 flex items-center justify-center my-1 bg-white">
+                            <img id="wargaImgTtdRT" src="" alt="TTD KETUA RT" class="max-h-24 w-auto object-contain hidden">
+                        </div>
+                        <p id="wargaNamaRT" class="font-bold underline text-slate-900 uppercase tracking-wide"></p>
+                    </div>
+                    <div class="flex flex-col items-center justify-between">
+                        <p class="font-semibold text-slate-800">
+                            JATIREJA, <span id="wargaTanggalCetak" class="font-semibold"></span>
+                            <br>BENDAHARA RT 002
+                        </p>
+                        <div class="h-24 w-44 flex items-center justify-center my-1 bg-white">
+                            <img id="wargaImgTtdBendahara" src="" alt="TTD BENDAHARA" class="max-h-24 w-auto object-contain hidden">
+                        </div>
+                        <p id="wargaNamaBendahara" class="font-bold underline text-slate-900 uppercase tracking-wide"></p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-2 no-print border-t border-slate-200 mt-2">
+                    <button onclick="window.print()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer">
+                        🖨️ CETAK / SIMPAN LAPORAN KE PDF
+                    </button>
+                </div>
             </div>
         </div>
     </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"><\/script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"><\/script>
+    <script>
+        const namaBulan = [
+            'JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI',
+            'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'
+        ];
+
+        let stateData = ${jsonStateAman};
+        const bulanAwal = ${bulanDipilih};
+
+        function formatRp(angka) {
+            return angka === 0 || isNaN(angka) ? '-' : 'RP ' + Number(angka).toLocaleString('id-ID');
+        }
+
+        function getPengeluaranBulanList(bIdx) {
+            if (Array.isArray(stateData.pengeluaranPerBulan) && Array.isArray(stateData.pengeluaranPerBulan[bIdx])) {
+                return stateData.pengeluaranPerBulan[bIdx];
+            }
+            if (Array.isArray(stateData.pengeluaran)) {
+                return stateData.pengeluaran
+                    .filter(item => Number((item.bulan && item.bulan[bIdx]) || 0) > 0)
+                    .map(item => ({
+                        nama: item.nama || '',
+                        ket: item.ket || '',
+                        nominal: Number(item.bulan[bIdx]) || 0
+                    }));
+            }
+            return [];
+        }
+
+        function getTotalPengeluaranBulan(bIdx) {
+            return getPengeluaranBulanList(bIdx).reduce((sum, item) => sum + (Number(item.nominal) || 0), 0);
+        }
+
+        function updateKartuRingkasanWarga() {
+            const humasList = Array.isArray(stateData.humas) ? stateData.humas : [];
+            let saldoAkumulasi = Number(stateData.saldoAwal) || 0;
+            let tMasuk = 0;
+            let tKeluar = 0;
+            let totalKepatuhan = 0;
+
+            for (let i = 0; i < 12; i++) {
+                const m = humasList.reduce((s, item) => s + (Number((item.bulan && item.bulan[i]) || 0)), 0);
+                const k = getTotalPengeluaranBulan(i);
+                saldoAkumulasi += (m - k);
+                tMasuk += m;
+                tKeluar += k;
+
+                let patuh = 0;
+                humasList.forEach(h => {
+                    if (Number((h.bulan && h.bulan[i]) || 0) > 0) patuh++;
+                });
+                totalKepatuhan += humasList.length > 0 ? (patuh / humasList.length) * 100 : 0;
+            }
+
+            document.getElementById('wargaTotalPemasukan').innerText = formatRp(tMasuk);
+            document.getElementById('wargaTotalPengeluaran').innerText = formatRp(tKeluar);
+            document.getElementById('wargaSaldoAkhir').innerText = formatRp(saldoAkumulasi);
+            document.getElementById('wargaKepatuhan').innerText = (totalKepatuhan / 12).toFixed(1) + '%';
+        }
+
+        function renderLaporanWarga() {
+            const bIdx = Number(document.getElementById('wargaPilihBulan').value) || 0;
+            const tahun = Number(stateData.tahun) || ${tahun};
+            const humasList = Array.isArray(stateData.humas) ? stateData.humas : [];
+
+            document.getElementById('wargaJudulLaporan').innerText = 'LAPORAN KAS RT PERIODE ' + namaBulan[bIdx] + ' ' + tahun;
+            document.getElementById('wargaNamaRT').innerText = (stateData.ketuaRT || 'KETUA RT').toUpperCase();
+            document.getElementById('wargaNamaBendahara').innerText = (stateData.bendahara || 'BENDAHARA RT').toUpperCase();
+            document.getElementById('wargaTanggalCetak').innerText = (stateData.tanggalCetak || '').toUpperCase();
+
+            const imgRT = document.getElementById('wargaImgTtdRT');
+            if (stateData.ttdKetuaRTBase64) {
+                imgRT.src = stateData.ttdKetuaRTBase64;
+                imgRT.classList.remove('hidden');
+            } else {
+                imgRT.classList.add('hidden');
+            }
+
+            const imgBend = document.getElementById('wargaImgTtdBendahara');
+            if (stateData.ttdBendaharaBase64) {
+                imgBend.src = stateData.ttdBendaharaBase64;
+                imgBend.classList.remove('hidden');
+            } else {
+                imgBend.classList.add('hidden');
+            }
+
+            let saldoSebelumnya = Number(stateData.saldoAwal) || 0;
+            for (let i = 0; i < bIdx; i++) {
+                const p = humasList.reduce((sum, item) => sum + (Number((item.bulan && item.bulan[i]) || 0)), 0);
+                const k = getTotalPengeluaranBulan(i);
+                saldoSebelumnya += (p - k);
+            }
+
+            const namaBulanLalu = bIdx === 0 ? 'DESEMBER ' + (tahun - 1) : namaBulan[bIdx - 1] + ' ' + tahun;
+            let html = '';
+
+            html += '<tr class="bg-blue-50/50">' +
+                '<td class="p-1.5 border border-slate-400 text-center font-bold">I</td>' +
+                '<td class="p-1.5 border border-slate-400 font-bold text-slate-800">SALDO KAS BULAN SEBELUMNYA</td>' +
+                '<td class="p-1.5 border border-slate-400 text-slate-600 font-medium">SISA PER AKHIR ' + namaBulanLalu + '</td>' +
+                '<td class="p-1.5 border border-slate-400 text-right font-bold text-blue-800">' + formatRp(saldoSebelumnya) + '</td>' +
+                '<td class="p-1.5 border border-slate-400"></td>' +
+                '<td class="p-1.5 border border-slate-400 text-center">-</td>' +
+            '</tr>';
+
+            html += '<tr class="bg-slate-200">' +
+                '<td class="p-1.5 border border-slate-400 text-center font-extrabold text-slate-800">II</td>' +
+                '<td class="p-1.5 border border-slate-400 font-extrabold text-slate-800 tracking-wide" colspan="5">PEMASUKAN IURAN WARGA (HUMAS)</td>' +
+            '</tr>';
+
+            let totMasuk = 0;
+            humasList.forEach((item, i) => {
+                const m = Number((item.bulan && item.bulan[bIdx]) || 0);
+                totMasuk += m;
+                const status = m > 0
+                    ? '<span class="text-emerald-600 font-bold">TELAH SETOR</span>'
+                    : '<span class="text-rose-500 font-semibold">BELUM SETOR</span>';
+
+                html += '<tr>' +
+                    '<td class="p-1.5 border border-slate-400 text-center">' + (i + 1) + '</td>' +
+                    '<td class="p-1.5 border border-slate-400 font-medium text-slate-800">' + (item.nama || '-') + '</td>' +
+                    '<td class="p-1.5 border border-slate-400 text-slate-600">' + (item.ket || '-') + '</td>' +
+                    '<td class="p-1.5 border border-slate-400 text-right font-semibold text-slate-800">' + formatRp(m) + '</td>' +
+                    '<td class="p-1.5 border border-slate-400"></td>' +
+                    '<td class="p-1.5 border border-slate-400 text-center">' + status + '</td>' +
+                '</tr>';
+            });
+
+            html += '<tr class="bg-emerald-50">' +
+                '<td class="p-1.5 border border-slate-400" colspan="3"><span class="float-right font-bold text-slate-800">SUBTOTAL PENERIMAAN KAS :</span></td>' +
+                '<td class="p-1.5 border border-slate-400 text-right font-black text-emerald-700">' + formatRp(totMasuk) + '</td>' +
+                '<td class="p-1.5 border border-slate-400"></td>' +
+                '<td class="p-1.5 border border-slate-400"></td>' +
+            '</tr>';
+
+            html += '<tr class="bg-slate-200">' +
+                '<td class="p-1.5 border border-slate-400 text-center font-extrabold text-slate-800">III</td>' +
+                '<td class="p-1.5 border border-slate-400 font-extrabold text-slate-800 tracking-wide" colspan="5">PENGELUARAN KAS RT</td>' +
+            '</tr>';
+
+            let totKeluar = 0;
+            let adaPengeluaran = false;
+            let noKeluar = 1;
+            const daftarKeluar = getPengeluaranBulanList(bIdx);
+
+            daftarKeluar.forEach(item => {
+                const k = Number(item.nominal) || 0;
+                if (k > 0 || item.nama) {
+                    adaPengeluaran = true;
+                    totKeluar += k;
+                    html += '<tr>' +
+                        '<td class="p-1.5 border border-slate-400 text-center">' + (noKeluar++) + '</td>' +
+                        '<td class="p-1.5 border border-slate-400 font-medium text-slate-800">' + (item.nama || '-') + '</td>' +
+                        '<td class="p-1.5 border border-slate-400 text-slate-600">' + (item.ket || '-') + '</td>' +
+                        '<td class="p-1.5 border border-slate-400"></td>' +
+                        '<td class="p-1.5 border border-slate-400 text-right font-semibold text-rose-700">' + formatRp(k) + '</td>' +
+                        '<td class="p-1.5 border border-slate-400 text-center">-</td>' +
+                    '</tr>';
+                }
+            });
+
+            if (!adaPengeluaran) {
+                html += '<tr>' +
+                    '<td class="p-1.5 border border-slate-400 text-center">1</td>' +
+                    '<td class="p-1.5 border border-slate-400 font-medium text-slate-500 italic" colspan="2">TIDAK ADA PENGELUARAN PADA BULAN INI</td>' +
+                    '<td class="p-1.5 border border-slate-400"></td>' +
+                    '<td class="p-1.5 border border-slate-400 text-right text-slate-500">-</td>' +
+                    '<td class="p-1.5 border border-slate-400 text-center">-</td>' +
+                '</tr>';
+            }
+
+            html += '<tr class="bg-rose-50">' +
+                '<td class="p-1.5 border border-slate-400" colspan="3"><span class="float-right font-bold text-slate-800">SUBTOTAL PENGELUARAN KAS :</span></td>' +
+                '<td class="p-1.5 border border-slate-400"></td>' +
+                '<td class="p-1.5 border border-slate-400 text-right font-black text-rose-700">' + formatRp(totKeluar) + '</td>' +
+                '<td class="p-1.5 border border-slate-400"></td>' +
+            '</tr>';
+
+            const saldoAkhir = saldoSebelumnya + totMasuk - totKeluar;
+            html += '<tr class="bg-blue-100">' +
+                '<td class="p-1.5 border border-slate-400 text-center font-extrabold text-blue-900">IV</td>' +
+                '<td class="p-1.5 border border-slate-400 font-extrabold text-blue-900 uppercase" colspan="3">SALDO KAS AKHIR BULAN ' + namaBulan[bIdx] + ' ' + tahun + '</td>' +
+                '<td class="p-1.5 border border-slate-400 text-right font-black text-blue-800 text-xs" colspan="2">' + formatRp(saldoAkhir) + '</td>' +
+            '</tr>';
+
+            document.getElementById('wargaIsiTabelLaporan').innerHTML = html;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const sel = document.getElementById('wargaPilihBulan');
+            namaBulan.forEach((b, i) => sel.add(new Option(b, i)));
+            sel.value = bulanAwal;
+
+            updateKartuRingkasanWarga();
+            renderLaporanWarga();
+
+            try {
+                firebase.initializeApp({
+                    databaseURL: "https://kas-rt002-rw01-a1fce-default-rtdb.asia-southeast1.firebasedatabase.app"
+                });
+                firebase.database().ref("kas_rt_002_012/tahun_${tahun}").on("value", (snap) => {
+                    const cloud = snap.val();
+                    if (cloud) {
+                        stateData = Object.assign({}, stateData, cloud);
+                        updateKartuRingkasanWarga();
+                        renderLaporanWarga();
+                        document.getElementById('statusLiveWarga').innerText = "● DATA LIVE TERBARU";
+                    }
+                });
+            } catch (e) {
+                document.getElementById('statusLiveWarga').innerText = "● MODE OFFLINE / ARSIP";
+            }
+        });
+    <\/script>
 </body>
 </html>`;
 
@@ -1407,7 +1752,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Dashboard_Warga_RT002_${namaBulanDipilih}_${tahun}.html`;
+            a.download = `Dashboard_Warga_RT002_${tahun}.html`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
